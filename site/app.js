@@ -191,7 +191,7 @@ function finish(q, topic) {
   const froms = [...ans.matchAll(/^\s*(?:From|→)\s*:\s*(.+)$/gmi)].map(x => x[1].trim());
   if (!froms.length) { const a = ans.match(/^\s*→\s*(.+)$/m); if (a) froms.push(a[1].trim()); }
   const out = {
-    key: `${topic.file}#${qid}`, qid, title: title || (q.part === 'tut' ? 'Slide or past-final question' : ''), tut, part: q.part,
+    key: `${topic.file}#${qid}`, qid, title: title || (q.part === 'tut' ? 'Slide or exam-type question' : ''), tut, part: q.part,
     body, ans, from: froms.join('\n'), topic, type: 'open',
   };
   if (/true\s*or\s*false/i.test(title)) {
@@ -271,7 +271,7 @@ const MARK_LABEL = { got: '✓ Got it', part: '~ Partly', miss: '✗ Missed' };
 function typeLabel(q) {
   if (q.type === 'tf') return 'True / false';
   if (q.type === 'mcq') return 'Multiple choice';
-  return q.part === 'tut' ? 'Slides / past final' : 'Exam-style';
+  return q.part === 'tut' ? 'Slide / exam-type' : 'Exam-style';
 }
 
 function renderCard(q, { showTopic = false, index } = {}) {
@@ -279,7 +279,7 @@ function renderCard(q, { showTopic = false, index } = {}) {
   const card = h(`<article class="card" id="q-${esc(q.qid)}-${q.topic.n}"></article>`);
   const tag = q.tut ? `<span class="tag tut">${esc(q.tut)}</span>` : `<span class="tag">${typeLabel(q)}</span>`;
   const topicTag = showTopic ? `<a class="tag from" href="#/topic/${String(q.topic.n).padStart(2, '0')}">Topic ${q.topic.n} · ${esc(q.topic.title.split(':')[0])}</a>` : '';
-  const head = h(`<div class="card-head">${tag}${topicTag}<h3>${index != null ? index + '. ' : ''}${q.tut ? '' : esc(q.qid) + (q.title ? ': ' : '')}${md(q.title || (q.tut ? 'Slide or past-final question' : ''), base, true)}</h3><span class="badge"></span></div>`);
+  const head = h(`<div class="card-head">${tag}${topicTag}<h3>${index != null ? index + '. ' : ''}${q.tut ? '' : esc(q.qid) + (q.title ? ': ' : '')}${md(q.title || (q.tut ? 'Slide or exam-type question' : ''), base, true)}</h3><span class="badge"></span></div>`);
   card.append(head);
   const badge = head.querySelector('.badge');
   const paint = () => {
@@ -676,7 +676,7 @@ async function viewTopic(n, seq) {
   app.append(h(`<ol class="howto"><li><b>Try it</b> on paper first</li><li><b>Check</b> the answer step by step</li><li><b>📖 Read the notes</b> it uses (they open beside the question)</li><li><b>Mark yourself</b> ✓ ~ ✗ so weak spots come back</li></ol>`));
   if (p.intro) app.append(h(`<div class="intro md">${md(p.intro, 'questions/')}</div>`));
   const bar = h(`<div class="filters"><div class="seg">
-      <button data-f="all">All</button><button data-f="tut">Slides + past final</button><button data-f="mid">Exam-style</button><button data-f="todo">Not done</button><button data-f="weak">Missed</button></div>
+      <button data-f="all">All</button><button data-f="tut">Slides + exam-type</button><button data-f="mid">Exam-style</button><button data-f="todo">Not done</button><button data-f="weak">Missed</button></div>
       <div class="tally"></div></div>`);
   app.append(bar);
   const list = h(`<div></div>`); app.append(list);
@@ -688,7 +688,7 @@ async function viewTopic(n, seq) {
     let lastPart = null;
     shown.forEach(q => {
       if (q.part !== lastPart && (filter === 'all' || filter === 'todo' || filter === 'weak')) {
-        list.append(h(`<h2>${q.part === 'tut' ? 'Part A · Slide exercises and past-final questions' : 'Part B · Exam-style questions'}</h2>`)); lastPart = q.part;
+        list.append(h(`<h2>${q.part === 'tut' ? 'Part A · Slide and exam-type questions' : 'Part B · Exam-style questions'}</h2>`)); lastPart = q.part;
       }
       list.append(renderCard(q));
     });
@@ -875,7 +875,7 @@ async function viewRepeat(seq) {
   app.innerHTML = '';
   app.append(h(`<div><div class="crumb"><a href="#/">← Home</a></div><h1>🔁 Repetition</h1>
     <p class="sub">Do a question, then grade yourself. Missed ones come back in a few cards. Ones you get right come back later.</p></div>`));
-  const bar = h(`<div class="filters"><div class="seg"><button data-p="tut">Slides + past final</button><button data-p="all">Everything</button></div><div class="tally rep-stats"></div></div>`);
+  const bar = h(`<div class="filters"><div class="seg"><button data-p="tut">Slides + exam-type</button><button data-p="all">Everything</button></div><div class="tally rep-stats"></div></div>`);
   app.append(bar);
   const lastBox = h(`<div class="rep-last" hidden></div>`);
   const statusBox = h(`<p class="rep-status"></p>`);

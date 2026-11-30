@@ -105,7 +105,7 @@ Notice the pattern:
 
 **Conclusion** (one paragraph)
 - Answer the question directly. "To a large extent..." No new evidence.
-- Optional strong close: the three questions from Topic 15 (Concept 51).
+- Optional strong close: the three questions (Topic 15 Concept 51).
 
 ### 🧠 Check
 What does PEEL stand for?
